@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Tarix · JR Shazam{% endblock %}
+{% block content %}
+<section class="history">
+  <h1>Topilgan qo'shiqlar</h1>
+  {% if rows %}
+    <ul>
+    {% for r in rows %}
+      <li>
+        {% if r.cover %}<img src="{{ r.cover }}" alt="">{% else %}<div class="ph"></div>{% endif %}
+        <div><strong>{{ r.title }}</strong><span>{{ r.artist }}</span></div>
+        <time>{{ r.created_at[:16] }}</time>
+        {% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">Ochish</a>{% endif %}
+      </li>
+    {% endfor %}
+    </ul>
+  {% else %}
+    <p class="hint">Hali qo'shiq topilmagan. <a href="{{ url_for('index') }}">Birinchisini toping.</a></p>
+  {% endif %}
+</section>
+{% endblock %}

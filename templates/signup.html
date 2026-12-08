@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Ro'yxatdan o'tish · JR Shazam{% endblock %}
+{% block content %}
+<section class="auth">
+  <img class="auth-logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="JR">
+  <h1>Hisob yarating</h1>
+  <p class="hint">Bir daqiqada tayyor. Topilgan qo'shiqlar tarixda saqlanadi.</p>
+  {% for m in get_flashed_messages() %}<div class="alert">{{ m }}</div>{% endfor %}
+  <form method="post">
+    <label>Ism<input type="text" name="name" value="{{ name or '' }}" required autofocus></label>
+    <label>Email<input type="email" name="email" value="{{ email or '' }}" required></label>
+    <label>Parol (kamida 6 belgi)<input type="password" name="password" minlength="6" required></label>
+    <button class="btn wide" type="submit">Ro'yxatdan o'tish</button>
+  </form>
+  <p class="alt">Hisobingiz bormi? <a href="{{ url_for('login') }}">Kiring</a></p>
+</section>
+{% endblock %}

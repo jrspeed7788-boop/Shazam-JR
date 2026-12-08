@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Kirish · JR Shazam{% endblock %}
+{% block content %}
+<section class="auth">
+  <img class="auth-logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="JR">
+  <h1>Qaytganingiz bilan</h1>
+  <p class="hint">Hisobingizga kiring va topgan qo'shiqlaringizni saqlang.</p>
+  {% for m in get_flashed_messages() %}<div class="alert">{{ m }}</div>{% endfor %}
+  <form method="post">
+    <label>Email<input type="email" name="email" value="{{ email or '' }}" required autofocus></label>
+    <label>Parol<input type="password" name="password" required></label>
+    <button class="btn wide" type="submit">Kirish</button>
+  </form>
+  <p class="alt">Hisobingiz yo'qmi? <a href="{{ url_for('signup') }}">Ro'yxatdan o'ting</a></p>
+</section>
+{% endblock %}

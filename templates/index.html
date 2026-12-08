@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="stage" data-logged="{{ '1' if current_user else '0' }}"
+         data-login-url="{{ url_for('login') }}"
+         data-api="{{ url_for('recognize') }}">
+  <h1 id="title">Qo'shiqni topamiz</h1>
+  <p id="hint" class="hint">Logotipni bosing va musiqaga yaqinroq turing.</p>
+
+  <div class="listen-wrap">
+    <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+    <button id="listen" class="listen" aria-label="Tinglashni boshlash">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="JR">
+    </button>
+  </div>
+
+  <label class="upload">
+    yoki audio fayl yuklang
+    <input id="file" type="file" accept="audio/*" hidden>
+  </label>
+
+  <article id="result" class="result" hidden>
+    <img id="cover" alt="">
+    <div class="info">
+      <h2 id="song"></h2>
+      <p id="artist"></p>
+      <p id="extra" class="extra"></p>
+      <a id="link" class="btn" target="_blank" rel="noopener">Shazamda ochish</a>
+    </div>
+  </article>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}
